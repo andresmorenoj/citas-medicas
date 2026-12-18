@@ -2,10 +2,10 @@
 ## Caso de estudio – Sistema de gestión de citas médicas en la nube
 **Clínica Sur Salud – Soacha, Cundinamarca**
 
-**Estudiante:** Andres Felipe Moreno Jimenez
-**Asignatura:** Lenguajes de programación
-**Enlace del despliegue:** _______________________ (URL de Render)
-**Repositorio:** _______________________ (URL de GitHub)
+- **Estudiante:** Andres Felipe Moreno Jimenez
+- **Asignatura:** Lenguajes de programación
+- **Enlace del despliegue:** _______________________ (URL de Render)
+- **Repositorio:** _______________________ (URL de GitHub)
 
 ---
 
