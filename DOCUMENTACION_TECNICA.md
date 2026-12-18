@@ -4,8 +4,8 @@
 
 - **Estudiante:** Andres Felipe Moreno Jimenez
 - **Asignatura:** Lenguajes de programación
-- **Enlace del despliegue:** _______________________ (URL de Render)
-- **Repositorio:** _______________________ (URL de GitHub)
+- **Enlace del despliegue:** https://citas-medicas-ujgy.onrender.com
+- **Repositorio:** https://github.com/andresmorenoj/citas-medicas
 
 ---
 
@@ -331,7 +331,7 @@ ORDER BY c.FECHA, c.HORA;
 
 ## 4. Evidencia: Swagger, consumo de la API
 
-**URL de Swagger:** `http://localhost:8080/swagger-ui.html` (local) o `https://<tu-app>.onrender.com/swagger-ui.html` (Render)
+**URL de Swagger:** `http://localhost:8080/swagger-ui.html` (local) o `https://citas-medicas-ujgy.onrender.com/swagger-ui.html` (Render)
 
 > Inserte aquí las capturas de pantalla:
 > 1. Vista general de Swagger con los tres grupos: Pacientes, Médicos y Citas.
@@ -426,9 +426,11 @@ La aplicación lee el puerto que asigna Render con `server.port=${PORT:8080}`.
 4. Configurar:
    - **Language / Runtime:** Docker
    - **Branch:** main
-   - **Instance type:** Free
+   - **Region:** Oregon (US West)
+   - **Instance type:** Free (0.1 CPU, 512 MB RAM)
+   - **Variable de entorno:** `JAVA_TOOL_OPTIONS` = `-XX:MaxRAMPercentage=60 -XX:+UseSerialGC -XX:TieredStopAtLevel=1`. Ajusta la memoria y el arranque de Java a los recursos limitados del plan gratuito.
 5. Pulsar **Deploy Web Service** y esperar a que el log muestre `Started CitasMedicasApplication`.
-6. Abrir `https://<tu-app>.onrender.com/swagger-ui.html` y probar los endpoints.
+6. Abrir `https://citas-medicas-ujgy.onrender.com/swagger-ui.html` y probar los endpoints.
 
 > **Nota:** en el plan gratuito Render apaga el servicio tras unos 15 minutos sin uso. La primera petición después puede tardar entre 30 y 60 segundos.
 

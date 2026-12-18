@@ -32,4 +32,9 @@ java -jar target/citas-medicas.jar
 La lista completa está en [DOCUMENTACION_TECNICA.md](DOCUMENTACION_TECNICA.md) y en Swagger.
 
 ## Despliegue
-Se despliega en **Render** usando el `Dockerfile` incluido. Ver la sección 6 de la documentación técnica.
+Se despliega en **Render** usando el `Dockerfile` incluido.
+
+- **Aplicación:** https://citas-medicas-ujgy.onrender.com
+- **Swagger:** https://citas-medicas-ujgy.onrender.com/swagger-ui.html
+
+ Ver la sección 6 de la documentación técnica.
