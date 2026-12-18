@@ -22,7 +22,7 @@ import com.sursalud.citas.model.Paciente;
 
 /**
  * Pruebas de las reglas de negocio de citas sobre la base de datos H2.
- * Cada prueba se ejecuta en una transaccion que se revierte al terminar.
+ * Cada prueba se ejecuta en una transacción que se revierte al terminar.
  */
 @SpringBootTest
 @Transactional

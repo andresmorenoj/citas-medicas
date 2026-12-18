@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import com.sursalud.citas.model.Medico;
 
 /**
- * Acceso a datos de medicos.
+ * Acceso a datos de médicos.
  */
 @Repository
 public interface MedicoRepository extends JpaRepository<Medico, Long> {

@@ -15,7 +15,7 @@ import com.sursalud.citas.model.Paciente;
 import com.sursalud.citas.repository.CitaRepository;
 
 /**
- * Logica de negocio de citas: solicitud, consulta, reprogramacion y cancelacion.
+ * Lógica de negocio de citas: solicitud, consulta, reprogramación y cancelación.
  */
 @Service
 public class CitaService {
@@ -48,7 +48,7 @@ public class CitaService {
         return citaRepository.findByPacienteIdOrderByFechaAscHoraAsc(pacienteId);
     }
 
-    /** Agenda de un medico. */
+    /** Agenda de un médico. */
     @Transactional(readOnly = true)
     public List<Cita> listarPorMedico(Long medicoId) {
         medicoService.buscarPorId(medicoId);
@@ -67,7 +67,7 @@ public class CitaService {
         return citaRepository.save(cita);
     }
 
-    /** Cambia fecha, hora, paciente o medico de una cita programada. */
+    /** Cambia fecha, hora, paciente o médico de una cita programada. */
     @Transactional
     public Cita reprogramar(Long id, CitaRequest solicitud) {
         Cita cita = buscarPorId(id);
@@ -92,7 +92,7 @@ public class CitaService {
         return citaRepository.save(cita);
     }
 
-    /** Marca la cita como atendida por el medico. */
+    /** Marca la cita como atendida por el médico. */
     @Transactional
     public Cita marcarAtendida(Long id) {
         Cita cita = buscarPorId(id);
@@ -113,7 +113,7 @@ public class CitaService {
         return citaRepository.save(cita);
     }
 
-    /** Evita la duplicidad: un medico no puede tener dos citas programadas a la misma hora. */
+    /** Evita la duplicidad: un médico no puede tener dos citas programadas a la misma hora. */
     private void validarDisponibilidadMedico(CitaRequest solicitud) {
         if (citaRepository.existsByMedicoIdAndFechaAndHoraAndEstado(
                 solicitud.medicoId(), solicitud.fecha(), solicitud.hora(), EstadoCita.PROGRAMADA)) {

@@ -22,7 +22,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
 /**
- * Endpoints REST para la gestion de medicos.
+ * Endpoints REST para la gestión de médicos.
  */
 @RestController
 @RequestMapping("/medicos")

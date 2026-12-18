@@ -7,8 +7,8 @@ import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * Datos que envia el cliente para crear o reprogramar una cita.
- * Se reciben solo los id del paciente y del medico en lugar de los objetos completos.
+ * Datos que envía el cliente para crear o reprogramar una cita.
+ * Se reciben solo los id del paciente y del médico en lugar de los objetos completos.
  */
 public record CitaRequest(
 

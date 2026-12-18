@@ -11,7 +11,7 @@ import com.sursalud.citas.model.Cita;
 import com.sursalud.citas.model.EstadoCita;
 
 /**
- * Acceso a datos de citas. Los metodos se generan automaticamente
+ * Acceso a datos de citas. Los métodos se generan automáticamente
  * a partir de su nombre (query methods de Spring Data JPA).
  */
 @Repository
@@ -21,7 +21,7 @@ public interface CitaRepository extends JpaRepository<Cita, Long> {
 
     List<Cita> findByMedicoIdOrderByFechaAscHoraAsc(Long medicoId);
 
-    /** Verifica si el medico ya tiene una cita en esa fecha y hora (evita duplicidad). */
+    /** Verifica si el médico ya tiene una cita en esa fecha y hora (evita duplicidad). */
     boolean existsByMedicoIdAndFechaAndHoraAndEstado(Long medicoId, LocalDate fecha, LocalTime hora, EstadoCita estado);
 
     /** Verifica si el paciente ya tiene una cita en esa fecha y hora. */

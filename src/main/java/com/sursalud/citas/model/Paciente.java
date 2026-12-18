@@ -12,7 +12,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 /**
- * Entidad que representa a un paciente de la clinica.
+ * Entidad que representa a un paciente de la clínica.
  */
 @Entity
 @Table(name = "pacientes")

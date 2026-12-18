@@ -15,8 +15,8 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 /**
- * Entidad que representa una cita medica entre un paciente y un medico.
- * Relaciones: muchas citas pertenecen a un paciente y muchas citas a un medico.
+ * Entidad que representa una cita médica entre un paciente y un médico.
+ * Relaciones: muchas citas pertenecen a un paciente y muchas citas a un médico.
  */
 @Entity
 @Table(name = "citas")

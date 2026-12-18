@@ -12,7 +12,7 @@ import com.sursalud.citas.repository.CitaRepository;
 import com.sursalud.citas.repository.PacienteRepository;
 
 /**
- * Logica de negocio de pacientes.
+ * Lógica de negocio de pacientes.
  */
 @Service
 public class PacienteService {
@@ -20,7 +20,7 @@ public class PacienteService {
     private final PacienteRepository pacienteRepository;
     private final CitaRepository citaRepository;
 
-    // Inyeccion de dependencias por constructor
+    // Inyección de dependencias por constructor
     public PacienteService(PacienteRepository pacienteRepository, CitaRepository citaRepository) {
         this.pacienteRepository = pacienteRepository;
         this.citaRepository = citaRepository;

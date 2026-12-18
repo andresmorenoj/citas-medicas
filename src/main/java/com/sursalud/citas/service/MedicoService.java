@@ -12,7 +12,7 @@ import com.sursalud.citas.repository.CitaRepository;
 import com.sursalud.citas.repository.MedicoRepository;
 
 /**
- * Logica de negocio de medicos.
+ * Lógica de negocio de médicos.
  */
 @Service
 public class MedicoService {

@@ -8,7 +8,7 @@ import io.swagger.v3.oas.models.info.Contact;
 import io.swagger.v3.oas.models.info.Info;
 
 /**
- * Informacion general que se muestra en Swagger UI.
+ * Información general que se muestra en Swagger UI.
  */
 @Configuration
 public class OpenApiConfig {

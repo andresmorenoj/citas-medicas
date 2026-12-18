@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
  * Manejo centralizado de errores: convierte las excepciones en respuestas JSON
- * con el codigo HTTP adecuado.
+ * con el código HTTP adecuado.
  */
 @RestControllerAdvice
 public class ManejadorErrores {
@@ -28,7 +28,7 @@ public class ManejadorErrores {
         return construirRespuesta(HttpStatus.CONFLICT, ex.getMessage());
     }
 
-    /** Errores de las anotaciones de validacion (@NotBlank, @Email, ...). */
+    /** Errores de las anotaciones de validación (@NotBlank, @Email, ...). */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> manejarValidacion(MethodArgumentNotValidException ex) {
         Map<String, String> errores = new LinkedHashMap<>();

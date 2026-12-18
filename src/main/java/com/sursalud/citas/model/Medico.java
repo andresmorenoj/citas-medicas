@@ -10,7 +10,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 /**
- * Entidad que representa a un medico de la clinica.
+ * Entidad que representa a un médico de la clínica.
  */
 @Entity
 @Table(name = "medicos")
