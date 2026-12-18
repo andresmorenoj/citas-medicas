@@ -171,6 +171,7 @@ erDiagram
 citas-medicas/
 ├── pom.xml
 ├── Dockerfile
+├── docs/capturas/                      # Evidencias (capturas de pantalla)
 ├── src/main/java/com/sursalud/citas/
 │   ├── CitasMedicasApplication.java     # Clase principal (@SpringBootApplication)
 │   ├── config/
@@ -333,19 +334,139 @@ ORDER BY c.FECHA, c.HORA;
 
 **URL de Swagger:** `http://localhost:8080/swagger-ui.html` (local) o `https://citas-medicas-ujgy.onrender.com/swagger-ui.html` (Render)
 
-> Inserte aquí las capturas de pantalla:
-> 1. Vista general de Swagger con los tres grupos: Pacientes, Médicos y Citas.
-> 2. `GET /pacientes` → 200
-> 3. `POST /pacientes` → 201
-> 4. `GET /medicos` → 200
-> 5. `POST /citas` → 201
-> 6. `POST /citas` repetida → 409 (duplicidad)
-> 7. `GET /citas/medico/1` → agenda
-> 8. `DELETE /citas/{id}` → estado CANCELADA
-> 9. `PUT /pacientes/{id}` y `DELETE /pacientes/{id}`
-> 10. Consola H2 con `SELECT * FROM CITAS`
+Todas las pruebas se ejecutaron desde Swagger UI sobre la aplicación desplegada en Render. En cada figura se ve la URL pública `citas-medicas-ujgy.onrender.com` en la barra del navegador.
 
-### 4.1 Pruebas manuales realizadas (resultados reales)
+> **Nota sobre "Undocumented":** en las respuestas 201, 204, 400, 404 y 409, Swagger muestra la palabra *Undocumented* debajo del código. Solo indica que en la documentación de Swagger únicamente se declaró la respuesta 200; los códigos devueltos por la API son correctos.
+
+### 4.1 Vista general de la API
+
+![Figura 1a](docs/capturas/01-swagger-general-1.png)
+
+![Figura 1b](docs/capturas/02-swagger-general-2.png)
+
+**Figura 1.** Swagger UI en Render con los tres grupos de endpoints: Médicos, Pacientes y Citas.
+
+### 4.2 Pacientes
+
+![Figura 2](docs/capturas/03-get-pacientes.png)
+
+**Figura 2.** `GET /pacientes`: consulta de todos los pacientes. Responde **200** con los 2 pacientes iniciales.
+
+![Figura 3](docs/capturas/04-post-paciente-201.png)
+
+**Figura 3.** `POST /pacientes`: registro del paciente Pedro Ruiz. Responde **201 Created** con el id 3 asignado por la base de datos.
+
+![Figura 4](docs/capturas/05-post-paciente-duplicado-409.png)
+
+**Figura 4.** `POST /pacientes` con el mismo documento. Responde **409 Conflict**: "Ya existe un paciente con el documento 1098765432". Se evita la duplicidad de pacientes.
+
+![Figura 5](docs/capturas/06-post-paciente-invalido-400.png)
+
+**Figura 5.** `POST /pacientes` con datos inválidos. Responde **400 Bad Request** con un mensaje por cada campo incorrecto (nombre, documento, teléfono y correo).
+
+![Figura 6](docs/capturas/07-get-paciente-por-id.png)
+
+**Figura 6.** `GET /pacientes/3`: consulta de un paciente por id. Responde **200**.
+
+![Figura 7a](docs/capturas/08-put-paciente-1.png)
+
+![Figura 7b](docs/capturas/09-put-paciente-2.png)
+
+**Figura 7.** `PUT /pacientes/3`: actualización del teléfono del paciente a 3205556677. Responde **200** con los datos actualizados.
+
+### 4.3 Médicos
+
+![Figura 8](docs/capturas/10-get-medicos.png)
+
+**Figura 8.** `GET /medicos`: consulta de todos los médicos. Responde **200** con los 3 médicos iniciales.
+
+![Figura 9](docs/capturas/11-get-medicos-especialidad.png)
+
+**Figura 9.** `GET /medicos?especialidad=Pediatria`: consulta filtrada por especialidad. Responde **200** solo con Carlos Rodríguez.
+
+![Figura 10](docs/capturas/12-post-medico-201.png)
+
+**Figura 10.** `POST /medicos`: registro de la médica Sofía Díaz. Responde **201 Created** con el id 4.
+
+![Figura 11a](docs/capturas/13-put-medico-1.png)
+
+![Figura 11b](docs/capturas/14-put-medico-2.png)
+
+**Figura 11.** `PUT /medicos/4`: actualización del consultorio a C-305. Responde **200**.
+
+### 4.4 Citas
+
+![Figura 12](docs/capturas/15-get-citas.png)
+
+**Figura 12.** `GET /citas`: consulta de todas las citas. Cada cita incluye los datos completos del paciente y del médico (relaciones `@ManyToOne`).
+
+![Figura 13](docs/capturas/16-post-cita-duplicada-409.png)
+
+**Figura 13.** `POST /citas` para el médico 1 el 2026-12-22 a las 09:00, horario que ya está ocupado. Responde **409 Conflict**: "El médico ya tiene una cita programada el 2026-12-22 a las 09:00". **Esta regla de negocio resuelve la duplicidad de citas, uno de los problemas del caso.**
+
+![Figura 14](docs/capturas/17-post-cita-fecha-pasada-400.png)
+
+**Figura 14.** `POST /citas` con fecha 2020-01-01. Responde **400**: "La fecha no puede ser anterior a hoy".
+
+![Figura 15](docs/capturas/18-get-cita-por-id.png)
+
+**Figura 15.** `GET /citas/3`: consulta de una cita por id. Estado **PROGRAMADA**.
+
+![Figura 16](docs/capturas/19-get-agenda-medico.png)
+
+**Figura 16.** `GET /citas/medico/1`: agenda de la médica Laura Gómez, ordenada por fecha y hora. Responde a la necesidad del médico de *visualizar agenda*.
+
+![Figura 17](docs/capturas/20-patch-atender-cita.png)
+
+**Figura 17.** `PATCH /citas/1/atender`: el médico marca la cita como atendida. El estado cambia a **ATENDIDA**.
+
+![Figura 18](docs/capturas/21-delete-cancelar-cita.png)
+
+**Figura 18.** `DELETE /citas/3`: cancelación de la cita. El registro **no se borra**; su estado cambia a **CANCELADA**, así se conserva el historial del paciente. **Esto resuelve la pérdida de información y la dificultad para consultar historiales.**
+
+![Figura 19](docs/capturas/22-delete-cita-ya-cancelada-409.png)
+
+**Figura 19.** `DELETE /citas/3` sobre una cita ya cancelada. Responde **409**: "La cita 3 no se puede modificar porque está CANCELADA".
+
+### 4.5 Eliminación
+
+![Figura 20](docs/capturas/23-delete-paciente-con-citas-409.png)
+
+**Figura 20.** `DELETE /pacientes/1` sobre un paciente con citas. Responde **409**: "No se puede eliminar el paciente porque tiene citas registradas". Se protege el historial.
+
+![Figura 21](docs/capturas/24-delete-medico-204.png)
+
+**Figura 21.** `DELETE /medicos/4` sobre una médica sin citas. Responde **204 No Content**: el registro se eliminó.
+
+![Figura 22](docs/capturas/25-delete-medico-eliminado-404.png)
+
+**Figura 22.** Al intentar eliminar de nuevo `DELETE /medicos/4`, responde **404**: "No existe el médico con id 4", lo que confirma que el registro ya no existe.
+
+### 4.6 Base de datos H2
+
+![Figura 23](docs/capturas/26-h2-login.png)
+
+**Figura 23.** Consola H2 en Render (`/h2-console`): conexión con la URL `jdbc:h2:mem:sursalud`, usuario `sa` y sin contraseña.
+
+![Figura 24](docs/capturas/27-h2-tablas.png)
+
+**Figura 24.** Tablas `CITAS`, `MEDICOS` y `PACIENTES` creadas automáticamente por Hibernate a partir de las entidades JPA.
+
+![Figura 25](docs/capturas/28-h2-select-pacientes.png)
+
+**Figura 25.** `SELECT * FROM PACIENTES`: aparece el paciente Pedro Ruiz creado por la API, con el teléfono actualizado por el `PUT`.
+
+![Figura 26](docs/capturas/29-h2-select-citas.png)
+
+**Figura 26.** `SELECT * FROM CITAS`: las citas con sus tres estados posibles (ATENDIDA, PROGRAMADA y CANCELADA). Las llaves foráneas `MEDICO_ID` y `PACIENTE_ID` relacionan las tablas.
+
+![Figura 27](docs/capturas/30-h2-join-agenda.png)
+
+**Figura 27.** Consulta con `JOIN` entre las tres tablas: agenda con el nombre del paciente y del médico de cada cita.
+
+### 4.7 Pruebas manuales en local (resultados reales)
+
+Antes del despliegue se probó la API ejecutando el JAR en local con `curl`:
 
 | # | Petición | Resultado esperado | Resultado obtenido |
 |---|---|---|---|
@@ -361,7 +482,7 @@ ORDER BY c.FECHA, c.HORA;
 | 10 | `GET /swagger-ui/index.html` | Swagger disponible | 200 ✅ |
 | 11 | `GET /h2-console/` | Consola H2 disponible | 200 ✅ |
 
-### 4.2 Pruebas automatizadas (JUnit 5 + MockMvc)
+### 4.8 Pruebas automatizadas (JUnit 5 + MockMvc)
 Se ejecutan con `mvn clean package` (o `mvn test`):
 
 ```
@@ -394,7 +515,13 @@ Para ejecutarlo:
 java -jar target/citas-medicas.jar
 ```
 
-> Inserte captura de la consola con `BUILD SUCCESS` y de la aplicación iniciada.
+![Figura 28a](docs/capturas/31-jar-mvn-clean-package.png)
+
+**Figura 28.** Ejecución de `mvn clean package`: Maven limpia la carpeta `target`, compila las 20 clases del proyecto y las 3 de prueba con Java 17 y ejecuta las pruebas.
+
+![Figura 29](docs/capturas/32-jar-build-success.png)
+
+**Figura 29.** Final de la construcción: **Tests run: 14, Failures: 0, Errors: 0**, se genera `target/citas-medicas.jar` (empaquetado por `spring-boot:repackage` con todas sus dependencias) y termina con **BUILD SUCCESS**.
 
 ---
 
@@ -434,7 +561,11 @@ La aplicación lee el puerto que asigna Render con `server.port=${PORT:8080}`.
 
 > **Nota:** en el plan gratuito Render apaga el servicio tras unos 15 minutos sin uso. La primera petición después puede tardar entre 30 y 60 segundos.
 
-> Inserte capturas de: configuración en Render, log del despliegue exitoso y Swagger funcionando con la URL pública.
+![Figura 30](docs/capturas/33-render-deploy-exitoso.png)
+
+**Figura 30.** Despliegue en Render con estado **Deploy succeeded**. El log muestra que Render clona el repositorio de GitHub (`andresmorenoj/citas-medicas`, rama `main`) y construye la imagen a partir del `Dockerfile`.
+
+Las figuras de la sección 4 muestran la aplicación funcionando en la URL pública https://citas-medicas-ujgy.onrender.com.
 
 ---
 
