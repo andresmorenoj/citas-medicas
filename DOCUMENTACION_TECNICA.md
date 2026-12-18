@@ -2,7 +2,7 @@
 ## Caso de estudio – Sistema de gestión de citas médicas en la nube
 **Clínica Sur Salud – Soacha, Cundinamarca**
 
-**Estudiante:** _______________________
+**Estudiante:** Andres Felipe Moreno Jimenez
 **Asignatura:** Lenguajes de programación
 **Enlace del despliegue:** _______________________ (URL de Render)
 **Repositorio:** _______________________ (URL de GitHub)
@@ -479,7 +479,7 @@ java -jar target/citas-medicas.jar
 ```
 
 ### 7.4 Conclusiones
-- Se construyó una API REST que cubre las necesidades de pacientes, médicos y administración de la clínica Sur Salud.
+- Se construyó una API REST que cubre las necesidades de pacientes, médicos y administración de la Clínica Sur Salud – Soacha, Cundinamarca.
 - La arquitectura MVC en capas separa claramente las responsabilidades de Controller, Service, Repository y Model.
 - JPA/Hibernate permitió implementar el CRUD completo sin escribir SQL manualmente.
 - Las reglas de negocio resuelven los problemas originales: duplicidad de citas, pérdida de información e historiales.

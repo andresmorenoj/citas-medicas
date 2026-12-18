@@ -1,4 +1,7 @@
-# Sistema de gestión de citas médicas – Clínica Sur Salud
+# Sistema de gestión de citas médicas
+**Clínica Sur Salud – Soacha, Cundinamarca**
+
+**Autor:** Andres Felipe Moreno Jimenez
 
 API REST desarrollada con **Spring Boot**, arquitectura **MVC / en capas**, persistencia con **JPA/Hibernate** y base de datos **H2**.
 

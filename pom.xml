@@ -12,7 +12,12 @@
 	<artifactId>citas-medicas</artifactId>
 	<version>1.0.0</version>
 	<name>citas-medicas</name>
-	<description>Sistema de gestion de citas medicas - Clinica Sur Salud</description>
+	<description>Sistema de gestión de citas médicas - Clínica Sur Salud – Soacha, Cundinamarca</description>
+	<developers>
+		<developer>
+			<name>Andres Felipe Moreno Jimenez</name>
+		</developer>
+	</developers>
 
 	<properties>
 		<java.version>17</java.version>
