@@ -17,7 +17,7 @@ public class OpenApiConfig {
     public OpenAPI documentacionApi() {
         return new OpenAPI().info(new Info()
                 .title("API Gestión de Citas Médicas - Clínica Sur Salud – Soacha, Cundinamarca")
-                .description("API REST para registrar pacientes y medicos, y solicitar, consultar y cancelar citas medicas.")
+                .description("API REST para registrar pacientes y médicos, y solicitar, consultar y cancelar citas médicas.")
                 .version("1.0.0")
                 .contact(new Contact().name("Andres Felipe Moreno Jimenez")));
     }

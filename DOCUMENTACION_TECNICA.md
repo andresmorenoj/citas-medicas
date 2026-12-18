@@ -265,7 +265,7 @@ citas-medicas/
   "fecha": "2026-12-17T23:55:02.617999",
   "estado": 409,
   "error": "Conflict",
-  "mensaje": "El medico ya tiene una cita programada el 2026-12-20 a las 09:00"
+  "mensaje": "El médico ya tiene una cita programada el 2026-12-20 a las 09:00"
 }
 ```
 
@@ -353,7 +353,7 @@ ORDER BY c.FECHA, c.HORA;
 | 2 | `POST /pacientes` (Pedro Ruiz) | Paciente creado con id | 201 – id 3 ✅ |
 | 3 | `GET /medicos?especialidad=pediatria` | Médicos de pediatría | 200 – Carlos Rodríguez ✅ |
 | 4 | `POST /citas` (paciente 3, médico 1) | Cita PROGRAMADA | 201 – estado PROGRAMADA ✅ |
-| 5 | `POST /citas` mismo médico, fecha y hora | Rechazo por duplicidad | 409 – "El medico ya tiene una cita programada…" ✅ |
+| 5 | `POST /citas` mismo médico, fecha y hora | Rechazo por duplicidad | 409 – "El médico ya tiene una cita programada…" ✅ |
 | 6 | `POST /citas` con fecha 2020-01-01 | Error de validación | 400 – "La fecha no puede ser anterior a hoy" ✅ |
 | 7 | `GET /citas/medico/1` | Agenda ordenada por fecha | 200 – 2 citas ✅ |
 | 8 | `DELETE /citas/3` | Cita cancelada | 200 – estado CANCELADA ✅ |

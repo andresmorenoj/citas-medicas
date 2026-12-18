@@ -27,7 +27,7 @@ import jakarta.validation.Valid;
  */
 @RestController
 @RequestMapping("/citas")
-@Tag(name = "Citas", description = "Solicitud, consulta y cancelacion de citas")
+@Tag(name = "Citas", description = "Solicitud, consulta y cancelación de citas")
 public class CitaController {
 
     private final CitaService citaService;
@@ -55,7 +55,7 @@ public class CitaController {
     }
 
     @GetMapping("/medico/{medicoId}")
-    @Operation(summary = "Consultar la agenda de un medico")
+    @Operation(summary = "Consultar la agenda de un médico")
     public List<Cita> listarPorMedico(@PathVariable Long medicoId) {
         return citaService.listarPorMedico(medicoId);
     }

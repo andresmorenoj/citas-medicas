@@ -15,7 +15,7 @@ public record CitaRequest(
         @NotNull(message = "El id del paciente es obligatorio")
         Long pacienteId,
 
-        @NotNull(message = "El id del medico es obligatorio")
+        @NotNull(message = "El id del médico es obligatorio")
         Long medicoId,
 
         @NotNull(message = "La fecha es obligatoria (formato yyyy-MM-dd)")

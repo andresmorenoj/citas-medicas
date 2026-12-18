@@ -28,17 +28,17 @@ public class Paciente {
     private String nombre;
 
     @NotBlank(message = "El documento es obligatorio")
-    @Pattern(regexp = "\\d{6,12}", message = "El documento debe tener entre 6 y 12 digitos")
+    @Pattern(regexp = "\\d{6,12}", message = "El documento debe tener entre 6 y 12 dígitos")
     @Column(nullable = false, unique = true, length = 12)
     private String documento;
 
-    @NotBlank(message = "El telefono es obligatorio")
-    @Pattern(regexp = "\\d{7,10}", message = "El telefono debe tener entre 7 y 10 digitos")
+    @NotBlank(message = "El teléfono es obligatorio")
+    @Pattern(regexp = "\\d{7,10}", message = "El teléfono debe tener entre 7 y 10 dígitos")
     @Column(nullable = false, length = 10)
     private String telefono;
 
     @NotBlank(message = "El correo es obligatorio")
-    @Email(message = "El correo no tiene un formato valido")
+    @Email(message = "El correo no tiene un formato válido")
     @Column(nullable = false, length = 100)
     private String correo;
 

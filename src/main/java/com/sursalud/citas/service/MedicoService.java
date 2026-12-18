@@ -36,7 +36,7 @@ public class MedicoService {
     @Transactional(readOnly = true)
     public Medico buscarPorId(Long id) {
         return medicoRepository.findById(id)
-                .orElseThrow(() -> new RecursoNoEncontradoException("No existe el medico con id " + id));
+                .orElseThrow(() -> new RecursoNoEncontradoException("No existe el médico con id " + id));
     }
 
     @Transactional
@@ -58,7 +58,7 @@ public class MedicoService {
     public void eliminar(Long id) {
         Medico medico = buscarPorId(id);
         if (citaRepository.existsByMedicoId(id)) {
-            throw new ReglaNegocioException("No se puede eliminar el medico porque tiene citas registradas");
+            throw new ReglaNegocioException("No se puede eliminar el médico porque tiene citas registradas");
         }
         medicoRepository.delete(medico);
     }

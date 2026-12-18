@@ -36,7 +36,7 @@ public class ManejadorErrores {
                 .forEach(error -> errores.put(error.getField(), error.getDefaultMessage()));
 
         ResponseEntity<Map<String, Object>> respuesta =
-                construirRespuesta(HttpStatus.BAD_REQUEST, "Datos de entrada no validos");
+                construirRespuesta(HttpStatus.BAD_REQUEST, "Datos de entrada no válidos");
         respuesta.getBody().put("errores", errores);
         return respuesta;
     }
@@ -45,7 +45,7 @@ public class ManejadorErrores {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Map<String, Object>> manejarJsonInvalido(HttpMessageNotReadableException ex) {
         return construirRespuesta(HttpStatus.BAD_REQUEST,
-                "El cuerpo de la peticion no es valido. Revise el formato (fecha: yyyy-MM-dd, hora: HH:mm)");
+                "El cuerpo de la petición no es válido. Revise el formato (fecha: yyyy-MM-dd, hora: HH:mm)");
     }
 
     private ResponseEntity<Map<String, Object>> construirRespuesta(HttpStatus estado, String mensaje) {

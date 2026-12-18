@@ -117,7 +117,7 @@ public class CitaService {
     private void validarDisponibilidadMedico(CitaRequest solicitud) {
         if (citaRepository.existsByMedicoIdAndFechaAndHoraAndEstado(
                 solicitud.medicoId(), solicitud.fecha(), solicitud.hora(), EstadoCita.PROGRAMADA)) {
-            throw new ReglaNegocioException("El medico ya tiene una cita programada el "
+            throw new ReglaNegocioException("El médico ya tiene una cita programada el "
                     + solicitud.fecha() + " a las " + solicitud.hora());
         }
     }
@@ -133,7 +133,7 @@ public class CitaService {
 
     private void validarQueEsteProgramada(Cita cita) {
         if (cita.getEstado() != EstadoCita.PROGRAMADA) {
-            throw new ReglaNegocioException("La cita " + cita.getId() + " no se puede modificar porque esta "
+            throw new ReglaNegocioException("La cita " + cita.getId() + " no se puede modificar porque está "
                     + cita.getEstado());
         }
     }

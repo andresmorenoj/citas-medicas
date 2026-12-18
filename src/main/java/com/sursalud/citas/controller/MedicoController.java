@@ -26,7 +26,7 @@ import jakarta.validation.Valid;
  */
 @RestController
 @RequestMapping("/medicos")
-@Tag(name = "Medicos", description = "Registro y consulta de medicos")
+@Tag(name = "Médicos", description = "Registro y consulta de médicos")
 public class MedicoController {
 
     private final MedicoService medicoService;
@@ -36,31 +36,31 @@ public class MedicoController {
     }
 
     @GetMapping
-    @Operation(summary = "Consultar medicos (opcionalmente filtrados por especialidad)")
+    @Operation(summary = "Consultar médicos (opcionalmente filtrados por especialidad)")
     public List<Medico> listar(@RequestParam(required = false) String especialidad) {
         return medicoService.listar(especialidad);
     }
 
     @GetMapping("/{id}")
-    @Operation(summary = "Consultar un medico por id")
+    @Operation(summary = "Consultar un médico por id")
     public Medico buscarPorId(@PathVariable Long id) {
         return medicoService.buscarPorId(id);
     }
 
     @PostMapping
-    @Operation(summary = "Registrar un medico")
+    @Operation(summary = "Registrar un médico")
     public ResponseEntity<Medico> crear(@Valid @RequestBody Medico medico) {
         return ResponseEntity.status(HttpStatus.CREATED).body(medicoService.crear(medico));
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Actualizar los datos de un medico")
+    @Operation(summary = "Actualizar los datos de un médico")
     public Medico actualizar(@PathVariable Long id, @Valid @RequestBody Medico medico) {
         return medicoService.actualizar(id, medico);
     }
 
     @DeleteMapping("/{id}")
-    @Operation(summary = "Eliminar un medico (solo si no tiene citas)")
+    @Operation(summary = "Eliminar un médico (solo si no tiene citas)")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         medicoService.eliminar(id);
         return ResponseEntity.noContent().build();
